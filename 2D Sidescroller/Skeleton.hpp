@@ -24,11 +24,8 @@ public:
 		this->arrowVelocityMultiplier = arrowVelocityMultiplier;
 
 		Idle = std::make_unique<Animation>(idleTexture, 7, 1, 0.2f, 0, false, true);
-
 		Shot1 = std::make_unique<Animation>(shot1Texture, 15, 1, 0.1f, 0, false, false);
-
 		Hurt = std::make_unique<Animation>(hurtTexture, 2, 1, 0.1f, 0, false, false);
-
 		Dead = std::make_unique<Animation>(deadTexture, 5, 1, 0.1f, 0, false, false);
 
 		currentAnimation = Idle.get();
@@ -161,6 +158,7 @@ private:
 	int maxHealth = 80;
 	bool dead = false;
 	bool isHurt = false;
+	bool hurtDamagePending = false;
 	bool arrowFired = false;
 	bool playOnce = false;
 	bool playSoundOnce = false;
@@ -180,7 +178,4 @@ private:
 
 		
 	}
-
-
-
 };

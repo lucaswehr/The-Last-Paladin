@@ -50,6 +50,7 @@ void Skeleton::update(float dt, std::vector<Tile>& tiles, std::vector<std::uniqu
 			Hurt->reset();
 			std::cout << "HURT" << std::endl;
 			health -= knightDamage;
+			hurtDamagePending = false;
 			isHurt = false;
 			executeHurtSoundOnce = false;
 		}	
@@ -116,11 +117,13 @@ void Skeleton::checkForCliff(std::vector<Tile>& tiles)
 void Skeleton::isHurtTrue()
 {
 	this->isHurt = true;
+	hurtDamagePending = true;
 }
 
 void Skeleton::isHurtFalse()
 {
-	this->isHurt = false;
+	if (!hurtDamagePending)
+		this->isHurt = false;
 }
 
 void Skeleton::hitsShieldTrue()
