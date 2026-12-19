@@ -14,6 +14,10 @@ public:
     BackgroundTextures getBackgroundTextures();
     GUITextures getGUITextures();
     WolfTextures getWolfTextures();
+    SkeletonTextures getSkeletonTextures();
+    DragonTextures getDragonTextures();
+    WorldTextures getWorldTextures();
+    MenuTextures getMenuTextures();
 
 private:
 
@@ -78,4 +82,32 @@ private:
     sf::Texture wolfHurtTex;
     sf::Texture wolfSprintTex;
     sf::Texture wolfSprintAttackTex;
+
+    // Skeleton textures
+    sf::Texture skeletonIdleTex;
+    sf::Texture skeletonShotTex;
+    sf::Texture skeletonArrowTex;
+    sf::Texture skeletonHurtTex;
+    sf::Texture skeletonDeadTex;
+
+    // Dragon textures
+    sf::Texture dragonIdleTex;
+    sf::Texture dragonWalkTex;
+    sf::Texture dragonAttackTex;
+    sf::Texture dragonRiseTex;
+    sf::Texture dragonFlightTex;
+    sf::Texture dragonSpecialTex;
+    sf::Texture dragonLandingTex;
+    sf::Texture dragonHurtTex;
+    sf::Texture dragonDeadTex;
+
+    // World and menu textures
+    sf::Texture heartTex;
+    sf::Texture treesTex;
+    sf::Texture rosebushTex;
+    sf::Texture bushTex;
+    sf::Texture tileSetTex;
+    sf::Texture menuBackgroundTex;
+    sf::Texture woodenGuiTex;
+    sf::Texture arenaBannerTex;
 };

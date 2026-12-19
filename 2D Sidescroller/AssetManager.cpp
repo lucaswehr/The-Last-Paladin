@@ -60,6 +60,31 @@ bool AssetManager::load()
     success &= loadTexture(wolfSprintAttackTex, "wolf/Run+Attack.png");
     success &= loadTexture(wolfDeathTex, "wolf/Dead.png");
 
+    success &= loadTexture(skeletonIdleTex, "Skeleton_Archer/Idle.png");
+    success &= loadTexture(skeletonShotTex, "Skeleton_Archer/Shot_2.png");
+    success &= loadTexture(skeletonArrowTex, "Skeleton_Archer/Arrow.png");
+    success &= loadTexture(skeletonHurtTex, "Skeleton_Archer/Hurt.png");
+    success &= loadTexture(skeletonDeadTex, "Skeleton_Archer/Dead.png");
+
+    success &= loadTexture(dragonIdleTex, "Dragon/Idle.png");
+    success &= loadTexture(dragonWalkTex, "Dragon/Walk.png");
+    success &= loadTexture(dragonAttackTex, "Dragon/Attack_2.png");
+    success &= loadTexture(dragonRiseTex, "Dragon/Rise.png");
+    success &= loadTexture(dragonFlightTex, "Dragon/Flight.png");
+    success &= loadTexture(dragonSpecialTex, "Dragon/Special.png");
+    success &= loadTexture(dragonLandingTex, "Dragon/Landing.png");
+    success &= loadTexture(dragonHurtTex, "Dragon/Hurt.png");
+    success &= loadTexture(dragonDeadTex, "Dragon/Dead.png");
+
+    success &= loadTexture(heartTex, "Knight_1/heartSprite.png");
+    success &= loadTexture(treesTex, "tileset/tree.png");
+    success &= loadTexture(rosebushTex, "tileset/bush.png");
+    success &= loadTexture(bushTex, "tileset/grass.png");
+    success &= loadTexture(tileSetTex, "tileset/tilesetgrass.png");
+    success &= loadTexture(menuBackgroundTex, "GUI/freefantasy.png");
+    success &= loadTexture(woodenGuiTex, "GUI/freeversion.png");
+    success &= loadTexture(arenaBannerTex, "GUI/banners.png");
+
     return success;
 }
 
@@ -143,6 +168,51 @@ WolfTextures AssetManager::getWolfTextures()
     };
 }
 
+SkeletonTextures AssetManager::getSkeletonTextures()
+{
+    return {
+        skeletonIdleTex,
+        skeletonShotTex,
+        skeletonArrowTex,
+        skeletonHurtTex,
+        skeletonDeadTex
+    };
+}
+
+DragonTextures AssetManager::getDragonTextures()
+{
+    return {
+        dragonIdleTex,
+        dragonWalkTex,
+        dragonAttackTex,
+        dragonRiseTex,
+        dragonFlightTex,
+        dragonSpecialTex,
+        dragonLandingTex,
+        dragonHurtTex,
+        dragonDeadTex
+    };
+}
+
+WorldTextures AssetManager::getWorldTextures()
+{
+    return {
+        heartTex,
+        treesTex,
+        rosebushTex,
+        bushTex,
+        tileSetTex
+    };
+}
+
+MenuTextures AssetManager::getMenuTextures()
+{
+    return {
+        menuBackgroundTex,
+        woodenGuiTex,
+        arenaBannerTex
+    };
+}
 
 bool AssetManager::loadTexture(sf::Texture& texture, const string& path)
 {

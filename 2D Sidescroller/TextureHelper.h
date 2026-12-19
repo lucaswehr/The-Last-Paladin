@@ -65,3 +65,37 @@ struct WolfTextures {
     sf::Texture& wolfSprintTex;
     sf::Texture& wolfSprintAttackTex;
 };
+
+struct SkeletonTextures {
+    sf::Texture& idleTex;
+    sf::Texture& shotTex;
+    sf::Texture& arrowTex;
+    sf::Texture& hurtTex;
+    sf::Texture& deadTex;
+};
+
+struct DragonTextures {
+    sf::Texture& idleTex;
+    sf::Texture& walkTex;
+    sf::Texture& attackTex;
+    sf::Texture& riseTex;
+    sf::Texture& flightTex;
+    sf::Texture& specialTex;
+    sf::Texture& landingTex;
+    sf::Texture& hurtTex;
+    sf::Texture& deadTex;
+};
+
+struct WorldTextures {
+    sf::Texture& heartTex;
+    sf::Texture& treesTex;
+    sf::Texture& rosebushTex;
+    sf::Texture& bushTex;
+    sf::Texture& tileSetTex;
+};
+
+struct MenuTextures {
+    sf::Texture& backgroundTex;
+    sf::Texture& woodenGuiTex;
+    sf::Texture& arenaBannerTex;
+};

@@ -57,8 +57,6 @@ enum class GameState
     battleMode,
     end,
     testingGrounds
-
-
 };
 
 std::vector<sf::Color> playerColors =
@@ -434,6 +432,9 @@ int main(int argc, char** argv)
     }
 
     sf::Texture& bannerText = assets.getGUITextures().bannerTex;
+    const auto backgroundTextures = assets.getBackgroundTextures();
+    const auto knightTextures = assets.getKnightTextures();
+    const auto samuraiTextures = assets.getSamuraiTextures();
 
     sf::Sprite banner(bannerText);
     sf::Sprite banner2(bannerText);
@@ -554,122 +555,8 @@ int main(int argc, char** argv)
     statsBanner4.setScale({ 6, 6 });
     statsBanner4.setPosition({ 1720, 875 });
     
-    sf::Texture heartTexture;
-    if (!heartTexture.loadFromFile("Knight_1/heartSprite.png"))
-    {
-        std::cout << "error loading the knight  sprite" << std::endl;
-    }
-
-    sf::Sprite heartSprite(heartTexture);
+    sf::Sprite heartSprite(assets.getWorldTextures().heartTex);
     heartSprite.setScale({ 2.5,2.5 });
-
-    sf::Texture trees;
-    if (!trees.loadFromFile("tileset/tree.png"))
-    {
-        std::cout << "error loading the knight tree sprite" << std::endl;
-    }
-
-    sf::Texture rosebush;
-    if (!rosebush.loadFromFile("tileset/bush.png"))
-    {
-        std::cout << "error loading the knight rosebush sprite" << std::endl;
-    }
-
-    sf::Texture bush;
-    if (!bush.loadFromFile("tileset/grass.png"))
-    {
-        std::cout << "error loading the knight bush sprite" << std::endl;
-    }
-
-    sf::Texture SkeletonIdle;
-    if (!SkeletonIdle.loadFromFile("Skeleton_Archer/Idle.png"))
-    {
-        std::cout << "error loading the skeleton idle sprite" << std::endl;
-    }
-
-    sf::Texture SkeletonShot1;
-    if (!SkeletonShot1.loadFromFile("Skeleton_Archer/Shot_2.png"))
-    {
-        std::cout << "error loading the skeleton shot sprite" << std::endl;
-    }
-
-    sf::Texture arrow;
-    if (!arrow.loadFromFile("Skeleton_Archer/Arrow.png"))
-    {
-        std::cout << "error loading the skeleton arrow sprite" << std::endl;
-    }
-
-    sf::Texture skeletonHurt;
-    if (!skeletonHurt.loadFromFile("Skeleton_Archer/Hurt.png"))
-    {
-        std::cout << "error loading the skeleton hurt sprite" << std::endl;
-    }
-
-    sf::Texture skeletonDead;
-    if (!skeletonDead.loadFromFile("Skeleton_Archer/Dead.png"))
-    {
-        std::cout << "error loading the skeleton dead sprite" << std::endl;
-    }
-
-    sf::Texture dragonIdle;
-    if (!dragonIdle.loadFromFile("Dragon/Idle.png"))
-    {
-        std::cout << "error loading the dragon idle sprite" << std::endl;
-    }
-    
-    sf::Texture dragonWalk;
-    if (!dragonWalk.loadFromFile("Dragon/Walk.png"))
-    {
-        std::cout << "error loading the dragon walk sprite" << std::endl;
-    }
-
-    sf::Texture dragonAttack2;
-    if (!dragonAttack2.loadFromFile("Dragon/Attack_2.png"))
-    {
-        std::cout << "error loading the dragon attack 2 sprite" << std::endl;
-    }
-
-    sf::Texture dragonRise;
-    if (!dragonRise.loadFromFile("Dragon/Rise.png"))
-    {
-        std::cout << "error loading the dragon rise sprite" << std::endl;
-    }
-
-    sf::Texture dragonFlight;
-    if (!dragonFlight.loadFromFile("Dragon/Flight.png"))
-    {
-        std::cout << "error loading the dragon flight sprite" << std::endl;
-    }
-
-    sf::Texture dragonSpecial;
-    if (!dragonSpecial.loadFromFile("Dragon/Special.png"))
-    {
-        std::cout << "error loading the dragon special sprite" << std::endl;
-    }
-
-    sf::Texture dragonLanding;
-    if (!dragonLanding.loadFromFile("Dragon/Landing.png"))
-    {
-        std::cout << "error loading the dragon landing sprite" << std::endl;
-    }
-
-    sf::Texture dragonHurt;
-    if (!dragonHurt.loadFromFile("Dragon/Hurt.png"))
-    {
-        std::cout << "error loading the dragon hurt sprite" << std::endl;
-    }
-
-    sf::Texture dragonDead;
-    if (!dragonDead.loadFromFile("Dragon/Dead.png"))
-    {
-        std::cout << "error loading the dragon dead sprite" << std::endl;
-    }
-
-    sf::Texture potionTexture;
-    if (!potionTexture.loadFromFile("Knight_1/potionIcon.png"))
-    {
-        std::cout << "error loading the knight potion sprite" << std::endl;
-    }
 
     sf::Sprite multiplayerInventory(assets.getGUITextures().inventoryTex);
     sf::Sprite inventory(assets.getGUITextures().inventoryTex);
@@ -680,13 +567,13 @@ int main(int argc, char** argv)
     multiplayerInventory.setTextureRect(sf::IntRect({ 3 * 28, 5 * 32 }, { 32, 32 }));
     multiplayerInventory.setScale({ 3, 5 });
 
-    sf::Sprite potionSprite(assets.getKnightTextures().potionTex);
+    sf::Sprite potionSprite(knightTextures.potionTex);
     potionSprite.setScale({ 3,3 });
 
-    sf::Sprite singlePlayerPotionSprite(assets.getKnightTextures().potionTex);
+    sf::Sprite singlePlayerPotionSprite(knightTextures.potionTex);
     singlePlayerPotionSprite.setScale({ 4,4 });
 
-    sf::Sprite arenaSprite1(assets.getBackgroundTextures().arenaPictureTex);
+    sf::Sprite arenaSprite1(backgroundTextures.arenaPictureTex);
     arenaSprite1.setPosition({ 1050,220 });
     arenaSprite1.scale({ 0.35,0.35 });
 
@@ -714,76 +601,61 @@ int main(int argc, char** argv)
     countdownBuffer.loadFromFile("Sounds/countdown.mp3");
 
     sf::RectangleShape backgroundShape(sf::Vector2f(GAME_WIDTH, GAME_HEIGHT));
-    backgroundShape.setTexture(&assets.getBackgroundTextures().singlePlayerBackgroundTex);
-    assets.getBackgroundTextures().singlePlayerBackgroundTex.setRepeated(true);
+    backgroundShape.setTexture(&backgroundTextures.singlePlayerBackgroundTex);
+    backgroundTextures.singlePlayerBackgroundTex.setRepeated(true);
 
     sf::RectangleShape loadingBackgroundShape(sf::Vector2f(GAME_WIDTH, GAME_HEIGHT));
-    loadingBackgroundShape.setTexture(&assets.getBackgroundTextures().loadingBackgroundTex);
+    loadingBackgroundShape.setTexture(&backgroundTextures.loadingBackgroundTex);
 
     sf::RectangleShape multiplayerBackgroundShape(sf::Vector2f(GAME_WIDTH, GAME_HEIGHT));
-    multiplayerBackgroundShape.setTexture(&assets.getBackgroundTextures().singlePlayerBackgroundTex);
+    multiplayerBackgroundShape.setTexture(&backgroundTextures.singlePlayerBackgroundTex);
 
     multiplayerBackgroundShape.setSize({ GAME_WIDTH, GAME_HEIGHT });
     multiplayerBackgroundShape.setPosition({ 0.f, 0.f });
 
     sf::RectangleShape titleBackgroundShape(sf::Vector2f(GAME_WIDTH, GAME_HEIGHT));
-    titleBackgroundShape.setTexture(&assets.getBackgroundTextures().titleBackgroundTex);
-    assets.getBackgroundTextures().titleBackgroundTex.setRepeated(true);
+    titleBackgroundShape.setTexture(&backgroundTextures.titleBackgroundTex);
+    backgroundTextures.titleBackgroundTex.setRepeated(true);
 
     sf::RectangleShape forestBackgroundShape(sf::Vector2f(GAME_WIDTH, GAME_HEIGHT));
-    forestBackgroundShape.setTexture(&assets.getBackgroundTextures().howToPlayBackrgoundTex);
+    forestBackgroundShape.setTexture(&backgroundTextures.howToPlayBackrgoundTex);
 
     sf::RectangleShape serverListBackgroundShape(sf::Vector2f(GAME_WIDTH, GAME_HEIGHT));
-    serverListBackgroundShape.setTexture(&assets.getBackgroundTextures().serverListBackgroundTex);
+    serverListBackgroundShape.setTexture(&backgroundTextures.serverListBackgroundTex);
 
     sf::RectangleShape pauseOverlay({ GAME_WIDTH, GAME_HEIGHT });
     pauseOverlay.setFillColor(sf::Color(0, 0, 0, 90));
 
     sf::RectangleShape createServerBackgroundShape(sf::Vector2f(GAME_WIDTH, GAME_HEIGHT));
-    createServerBackgroundShape.setTexture(&assets.getBackgroundTextures().createServerBackgroundTex);
-    assets.getBackgroundTextures().createServerBackgroundTex.setRepeated(true);
+    createServerBackgroundShape.setTexture(&backgroundTextures.createServerBackgroundTex);
+    backgroundTextures.createServerBackgroundTex.setRepeated(true);
     
-
-    sf::Sprite img1(assets.getBackgroundTextures().titleBackgroundTex);
-    sf::Sprite img2(assets.getBackgroundTextures().titleBackgroundTex);
+    sf::Sprite img1(backgroundTextures.titleBackgroundTex);
+    sf::Sprite img2(backgroundTextures.titleBackgroundTex);
     float bgSpeed = 20.f; // pixels per second
     img1.setPosition({ 0.f,0.f });
-    img2.setPosition({ (float)assets.getBackgroundTextures().titleBackgroundTex.getSize().x, 0.f });
+    img2.setPosition({ (float)backgroundTextures.titleBackgroundTex.getSize().x, 0.f });
 
-
-   
     sf::RectangleShape player(sf::Vector2f(50, 50));
     player.setFillColor(sf::Color::Red);
     player.setOrigin({ 25, 25 });
 
     float worldWidth = 50000.f;
 
-    sf::Sprite town(assets.getBackgroundTextures().singlePlayerBackgroundTex);
+    sf::Sprite town(backgroundTextures.singlePlayerBackgroundTex);
     town.setScale({ 0.9,0.9 });
     town.setPosition({ 0, -50 });
 
     sf::Color singlePlayerColor = sf::Color::Red;
 
-    unique_ptr<Player> singlePlayerKnight = std::make_unique<Knight>(400.f, 1825.f, assets.getKnightTextures(), fancyFontText, singlePlayerColor, standardFont);
+    unique_ptr<Player> singlePlayerKnight = std::make_unique<Knight>(400.f, 1825.f, knightTextures, fancyFontText, singlePlayerColor, standardFont);
   
-    //----------------------------------------------------------------------------------------------------------------------------------------------//
-        // Unique pointer keeps my Knight object on the heap constantly while the only thing getting moved or copied is the pointer itself.
-        // Places such as when I use try_emplace or anytime when unordered_map rehashes only moves the pointers of players instead of the actual object.
-        // This fix made my sounds work again, because moving the actual object messed up my soundbufferes.
-
-        // Other advantages of unique_ptr:
-        // 1.) better preformance (only moving and copying 8 bytes of memory from the pointer)
-        // 2.) Prevents memory leaks since it automatically frees memory
-        // 3.) No accidental copying. Before i could do players[0] = players[1], thats bad.
-        // 4.) Internal pointers (like soundBuffer) in the knight class are now stable memory and dont
-        //     moving the object usual;y broke that memory
-    //----------------------------------------------------------------------------------------------------------------------------------------------//
     CharacterType characterType;
     CharacterType initialCharacterType; // the very first character picked, before ever joining a server
 
     sf::Color samuraiColor = sf::Color::Blue;
 
-    std::unique_ptr<Player> testSamurai = std::make_unique<Samurai>(350.f, 200.f, assets.getSamuraiTextures(), samuraiColor, standardFont, DEFAULT_ARROW_SPEED);
+    std::unique_ptr<Player> testSamurai = std::make_unique<Samurai>(350.f, 200.f, samuraiTextures, samuraiColor, standardFont, DEFAULT_ARROW_SPEED);
 
     unordered_map<int, unique_ptr<Player>> players;
     HUDLayout HUDlayout;
@@ -791,17 +663,33 @@ int main(int argc, char** argv)
     int myPlayerID = -1;
     std::vector<ServerEntryUI> serverEntries;
 
-    Animation knightIdleDemo(assets.getKnightTextures().idleTex, 4, 1, 0.5f, 0, true, true, true);
-    Animation knightWalkDemo(assets.getKnightTextures().walkTex, 8, 1, 0.1, 0, true, true,true);
-    Animation knightJumpDemo(assets.getKnightTextures().jumpTex, 6, 1, 0.15, 0, true, true,true);
-    Animation knightSprintDemo(assets.getKnightTextures().runTex, 7, 1, 0.1, 0, true, true,true);
-    Animation knightAttackDemo(assets.getKnightTextures().attack2Tex, 4, 1, 0.2, 0, true, true,true);
-    Animation knightGuardDemo(assets.getKnightTextures().shieldTex, 4, 1, 0.2, 0, true, true, true);
-    Animation knightRollingDemo(assets.getKnightTextures().rollTex, 6, 1, 0.15, 0, true, true,true);
-    Animation knightHangingDemo(assets.getKnightTextures().hangingTex, 6, 1, 0.15, 0, true, true,true);
-    Animation knightDrinkingDemo(assets.getKnightTextures().elixirTex, 4, 1, 0.2, 0, true, true,true);
-    Animation knightJumpAttackDemo(assets.getKnightTextures().jumpAttackTex, 5, 1, 0.15, 0, false, true,true);
-    Animation knightSprintAttackDemo(assets.getKnightTextures().runAttackTex, 6, 1, 0.15, 0, false, true, true);
+    constexpr int demoAnimationRows = 1;
+    constexpr int firstAnimationRow = 0;
+    constexpr bool flipWithDirection = true;
+    constexpr bool keepFacing = false;
+    constexpr bool loopAnimation = true;
+    constexpr bool playOnce = false;
+    constexpr bool knightAnimation = true;
+    constexpr bool nonKnightAnimation = false;
+
+    const auto makeDemoAnimation = [&](sf::Texture& texture, int frameCount, float frameDuration,
+        bool flip, bool shouldLoop, bool isKnight)
+    {
+        return Animation(texture, frameCount, demoAnimationRows, frameDuration,
+            firstAnimationRow, flip, shouldLoop, isKnight);
+    };
+
+    Animation knightIdleDemo = makeDemoAnimation(knightTextures.idleTex, 4, 0.5f, flipWithDirection, loopAnimation, knightAnimation);
+    Animation knightWalkDemo = makeDemoAnimation(knightTextures.walkTex, 8, 0.1f, flipWithDirection, loopAnimation, knightAnimation);
+    Animation knightJumpDemo = makeDemoAnimation(knightTextures.jumpTex, 6, 0.15f, flipWithDirection, loopAnimation, knightAnimation);
+    Animation knightSprintDemo = makeDemoAnimation(knightTextures.runTex, 7, 0.1f, flipWithDirection, loopAnimation, knightAnimation);
+    Animation knightAttackDemo = makeDemoAnimation(knightTextures.attack2Tex, 4, 0.2f, flipWithDirection, loopAnimation, knightAnimation);
+    Animation knightGuardDemo = makeDemoAnimation(knightTextures.shieldTex, 4, 0.2f, flipWithDirection, loopAnimation, knightAnimation);
+    Animation knightRollingDemo = makeDemoAnimation(knightTextures.rollTex, 6, 0.15f, flipWithDirection, loopAnimation, knightAnimation);
+    Animation knightHangingDemo = makeDemoAnimation(knightTextures.hangingTex, 6, 0.15f, flipWithDirection, loopAnimation, knightAnimation);
+    Animation knightDrinkingDemo = makeDemoAnimation(knightTextures.elixirTex, 4, 0.2f, flipWithDirection, loopAnimation, knightAnimation);
+    Animation knightJumpAttackDemo = makeDemoAnimation(knightTextures.jumpAttackTex, 5, 0.15f, keepFacing, loopAnimation, knightAnimation);
+    Animation knightSprintAttackDemo = makeDemoAnimation(knightTextures.runAttackTex, 6, 0.15f, keepFacing, loopAnimation, knightAnimation);
 
     knightWalkDemo.setPosition(200, 200);
     knightJumpDemo.setPosition(630, 200);
@@ -817,16 +705,16 @@ int main(int argc, char** argv)
     knightJumpAttackDemo.setScale({ 4,4 });
     knightSprintAttackDemo.setScale({ 4,4 });
 
-    Animation samuraiIdleDemo(assets.getSamuraiTextures().idleTex, 9, 1, 0.2f, 0, true, true);
-    Animation samuraiWalkDemo(assets.getSamuraiTextures().walkTex, 8, 1, 0.1f, 0, true, true);
-    Animation samuraiJumpDemo(assets.getSamuraiTextures().jumpTex, 9, 1, 0.1f, 0, true, true);
-    Animation samuraiSprintDemo(assets.getSamuraiTextures().runTex, 8, 1, 0.1f, 0, true, true);
-    Animation samuraiAttackDemo(assets.getSamuraiTextures().attack1Tex, 5, 1, 0.1f, 0, true, true);
-    Animation samuraiSpecialDemo(assets.getSamuraiTextures().specialTex, 14, 1, 0.08f, 0, true, true);
-    Animation samuraiDrinkDemo(assets.getSamuraiTextures().elixirTex, 4, 1, 0.2f, 0, true, true);
-    Animation samuraiClimbDemo(assets.getSamuraiTextures().climbTex, 5, 1, 0.2f, 0, true, true);
+    Animation samuraiIdleDemo = makeDemoAnimation(samuraiTextures.idleTex, 9, 0.2f, flipWithDirection, loopAnimation, nonKnightAnimation);
+    Animation samuraiWalkDemo = makeDemoAnimation(samuraiTextures.walkTex, 8, 0.1f, flipWithDirection, loopAnimation, nonKnightAnimation);
+    Animation samuraiJumpDemo = makeDemoAnimation(samuraiTextures.jumpTex, 9, 0.1f, flipWithDirection, loopAnimation, nonKnightAnimation);
+    Animation samuraiSprintDemo = makeDemoAnimation(samuraiTextures.runTex, 8, 0.1f, flipWithDirection, loopAnimation, nonKnightAnimation);
+    Animation samuraiAttackDemo = makeDemoAnimation(samuraiTextures.attack1Tex, 5, 0.1f, flipWithDirection, loopAnimation, nonKnightAnimation);
+    Animation samuraiSpecialDemo = makeDemoAnimation(samuraiTextures.specialTex, 14, 0.08f, flipWithDirection, loopAnimation, nonKnightAnimation);
+    Animation samuraiDrinkDemo = makeDemoAnimation(samuraiTextures.elixirTex, 4, 0.2f, flipWithDirection, loopAnimation, nonKnightAnimation);
+    Animation samuraiClimbDemo = makeDemoAnimation(samuraiTextures.climbTex, 5, 0.2f, flipWithDirection, loopAnimation, nonKnightAnimation);
 
-    Animation samuraiDeadDemo(assets.getSamuraiTextures().deadTex, 5, 1, 0.1f, 0, true, true);
+    Animation samuraiDeadDemo = makeDemoAnimation(samuraiTextures.deadTex, 5, 0.1f, flipWithDirection, loopAnimation, nonKnightAnimation);
 
     samuraiWalkDemo.setPosition(200, 200);
     samuraiJumpDemo.setPosition(630, 200);
@@ -836,28 +724,28 @@ int main(int argc, char** argv)
     samuraiClimbDemo.setPosition(1000, 600);
     samuraiDrinkDemo.setPosition(1500, 600);
 
-    Animation samuraiSpecialDeflectionDemo(assets.getSamuraiTextures().specialTex,14, 1, 0.08f, 0, true, false);
-    Animation knightGuardDeflectionDemo(assets.getKnightTextures().shieldTex, 4, 1, 0.2f, 0, true, false, true);
-    Animation samuraiDeadDeflectionDemo(assets.getSamuraiTextures().deadTex, 5, 1, 0.1f, 0, true, false);
+    Animation samuraiSpecialDeflectionDemo = makeDemoAnimation(samuraiTextures.specialTex, 14, 0.08f, flipWithDirection, playOnce, nonKnightAnimation);
+    Animation knightGuardDeflectionDemo = makeDemoAnimation(knightTextures.shieldTex, 4, 0.2f, flipWithDirection, playOnce, knightAnimation);
+    Animation samuraiDeadDeflectionDemo = makeDemoAnimation(samuraiTextures.deadTex, 5, 0.1f, flipWithDirection, playOnce, nonKnightAnimation);
 
     knightGuardDeflectionDemo.setInitalDirectionToLeft();
 
-   DeflectionDemo deflectionDemo(samuraiSpecialDeflectionDemo, knightIdleDemo, knightGuardDeflectionDemo, samuraiDeadDeflectionDemo, assets.getSamuraiTextures().arrowTex);
+   DeflectionDemo deflectionDemo(samuraiSpecialDeflectionDemo, knightIdleDemo, knightGuardDeflectionDemo, samuraiDeadDeflectionDemo, samuraiTextures.arrowTex);
 
-   Animation knightAttackParryDemo(assets.getKnightTextures().attack2Tex, 4, 1, 0.1f, 0, true, false,true);
-   Animation knightGuardParryDemo(assets.getKnightTextures().shieldTex, 4, 1, 0.1f, 0, true, false, true);
-   Animation knightStunnedParryDemo(assets.getKnightTextures().deadTex, 6, 1, 0.1f, 0, true, false,true);
+   Animation knightAttackParryDemo = makeDemoAnimation(knightTextures.attack2Tex, 4, 0.1f, flipWithDirection, playOnce, knightAnimation);
+   Animation knightGuardParryDemo = makeDemoAnimation(knightTextures.shieldTex, 4, 0.1f, flipWithDirection, playOnce, knightAnimation);
+   Animation knightStunnedParryDemo = makeDemoAnimation(knightTextures.deadTex, 6, 0.1f, flipWithDirection, playOnce, knightAnimation);
 
    ParryDemo parryDemo(knightAttackParryDemo, knightIdleDemo, knightGuardParryDemo, knightStunnedParryDemo);
 
-    Animation samuraiIdleDemoCharacterSelect(assets.getSamuraiTextures().idleTex, 9, 1, 0.2f, 0, false, true);
+    Animation samuraiIdleDemoCharacterSelect = makeDemoAnimation(samuraiTextures.idleTex, 9, 0.2f, keepFacing, loopAnimation, nonKnightAnimation);
     samuraiIdleDemoCharacterSelect.getSprite().setScale({ 2,2 });
 
-    Animation characterSelectKnightIdleDemo(assets.getKnightTextures().idleTex, 4, 1, 0.3f, 0, false, true,true);
+    Animation characterSelectKnightIdleDemo = makeDemoAnimation(knightTextures.idleTex, 4, 0.3f, keepFacing, loopAnimation, knightAnimation);
     characterSelectKnightIdleDemo.getSprite().setScale({ 5.f,5.f });
     characterSelectKnightIdleDemo.getSprite().setPosition({ 500.f,90.f });
    
-    Animation characterSelectSamuraiIdleDemo(assets.getSamuraiTextures().idleTex, 9, 1, 0.2f, 0, false, true);
+    Animation characterSelectSamuraiIdleDemo = makeDemoAnimation(samuraiTextures.idleTex, 9, 0.2f, keepFacing, loopAnimation, nonKnightAnimation);
     characterSelectSamuraiIdleDemo.getSprite().setScale({ 5.f,5.f });
     characterSelectSamuraiIdleDemo.getSprite().setPosition({900.f,95.f});
 
@@ -878,45 +766,16 @@ int main(int argc, char** argv)
     samuraiButton.setOutlineThickness(2.f);
 
 
-    sf::Texture tileTextureDemo;
-    if (!tileTextureDemo.loadFromFile("tileset/tilesetgrass.png")) {
-        std::cout << "Failed to load tile texture\n";
-    }
-
-    sf::Texture ServerListTexture;
-    if (!ServerListTexture.loadFromFile("GUI/freefantasy.png"))
-    {
-        std::cout << "error loading the serverlist texture" << std::endl;
-    }
-
-    sf::Texture ArenaPreviewTexture;
-    if (!ArenaPreviewTexture.loadFromFile("GUI/freefantasy.png"))
-    {
-        std::cout << "error loading the serverlist texture" << std::endl;
-    }
-
-    sf::Texture WoodenGUITexture;
-    if (!WoodenGUITexture.loadFromFile("GUI/freeversion.png"))
-    {
-        std::cout << "error loading the WoodenGUI" << std::endl;
-    }
-
-    sf::Texture ArenaBanner;
-    if (!ArenaBanner.loadFromFile("GUI/banners.png"))
-    {
-        std::cout << "error loading the DarkWoodenGUI" << std::endl;
-    }
-
-    sf::Sprite tileSprite(tileTextureDemo);
-    sf::Sprite ServerListSprite(ServerListTexture);
-    sf::Sprite characterSelectBackground1(ServerListTexture);
-    sf::Sprite characterSelectBackground2(ServerListTexture);
-    sf::Sprite WoodenGUISprite(WoodenGUITexture);
-    sf::Sprite WoodenGUISprite2(WoodenGUITexture);
-    sf::Sprite ArenaPreviewSprite(ArenaPreviewTexture);
-    sf::Sprite startGameBackground(ArenaPreviewTexture);
-    sf::Sprite characterSelectBackground(ArenaPreviewTexture);
-    sf::Sprite ArenaBannerSprite(ArenaBanner);
+    sf::Sprite tileSprite(assets.getWorldTextures().tileSetTex);
+    sf::Sprite ServerListSprite(assets.getMenuTextures().backgroundTex);
+    sf::Sprite characterSelectBackground1(assets.getMenuTextures().backgroundTex);
+    sf::Sprite characterSelectBackground2(assets.getMenuTextures().backgroundTex);
+    sf::Sprite WoodenGUISprite(assets.getMenuTextures().woodenGuiTex);
+    sf::Sprite WoodenGUISprite2(assets.getMenuTextures().woodenGuiTex);
+    sf::Sprite ArenaPreviewSprite(assets.getMenuTextures().backgroundTex);
+    sf::Sprite startGameBackground(assets.getMenuTextures().backgroundTex);
+    sf::Sprite characterSelectBackground(assets.getMenuTextures().backgroundTex);
+    sf::Sprite ArenaBannerSprite(assets.getMenuTextures().arenaBannerTex);
 
     ArenaBannerSprite.setTextureRect(sf::IntRect({ 35 * 5, 0 }, { 55,32 }));
     ArenaBannerSprite.setScale({ 7,7 });
@@ -941,7 +800,7 @@ int main(int argc, char** argv)
     ServerListSprite.setScale({ 9,9 });
     ServerListSprite.setPosition({ 1100,-60});
 
-    sf::Sprite pauseMenuPanel(ServerListTexture);
+    sf::Sprite pauseMenuPanel(assets.getMenuTextures().backgroundTex);
     pauseMenuPanel.setTextureRect(sf::IntRect({ 160, 40 }, { 95, 100 }));
     pauseMenuPanel.setScale({ 6, 6 });
 
@@ -971,9 +830,6 @@ int main(int argc, char** argv)
     std::vector<std::unique_ptr<Enemy>> enemies;
     std::vector<Arrow> arrows;
 
-    sf::Texture tileSet;
-    tileSet.loadFromFile("tileset/tilesetgrass.png");
-
     std::vector<Tile> tiles;
     std::vector<Tile> multiplayerTiles;
     std::vector<Tile> demoTiles;
@@ -993,13 +849,13 @@ int main(int argc, char** argv)
     std::vector<std::vector<int>> multiplayerDecorationData = multiplayerArena.getMultiplayerDecoMap();
     std::vector<std::vector<int>> demoData = demoPlatform.getDemoMap();
 
-    singlePlayerLevel.loadTileMap(tileSet, mapData, tileSize,tiles);
-    singlePlayerLevel.loadDecorationMap(trees, bush, rosebush, decorationData, treeSize, tileSize, decorationTiles);
+    singlePlayerLevel.loadTileMap(assets.getWorldTextures().tileSetTex, mapData, tileSize,tiles);
+    singlePlayerLevel.loadDecorationMap(assets.getWorldTextures().treesTex, assets.getWorldTextures().bushTex, assets.getWorldTextures().rosebushTex, decorationData, treeSize, tileSize, decorationTiles);
 
-    multiplayerArena.loadTileMap(tileSet, multiplayerArenaData, tileSize, multiplayerTiles);
-    multiplayerArena.loadDecorationMap(trees, bush, rosebush, multiplayerDecorationData, treeSize, tileSize, multiplayerDecorationTiles);
+    multiplayerArena.loadTileMap(assets.getWorldTextures().tileSetTex, multiplayerArenaData, tileSize, multiplayerTiles);
+    multiplayerArena.loadDecorationMap(assets.getWorldTextures().treesTex, assets.getWorldTextures().bushTex, assets.getWorldTextures().rosebushTex, multiplayerDecorationData, treeSize, tileSize, multiplayerDecorationTiles);
 
-    demoPlatform.loadTileMap(tileSet, demoData, tileSize, demoTiles);
+    demoPlatform.loadTileMap(assets.getWorldTextures().tileSetTex, demoData, tileSize, demoTiles);
 
     float knightOffset = 300.f;
     float lerpSpeed = 10.f; 
@@ -1639,15 +1495,15 @@ int main(int argc, char** argv)
          
             singlePlayerKnight->resetPlayer({ 400.f, 1825.f }, true);
 
-            enemies.emplace_back(std::make_unique<Skeleton>(SkeletonIdle, SkeletonShot1, arrow, skeletonHurt, skeletonDead, standardFont, 5560.f, 1825.f, 2, DEFAULT_ARROW_SPEED, enemyDirection::Right));
+            enemies.emplace_back(std::make_unique<Skeleton>(assets.getSkeletonTextures().idleTex, assets.getSkeletonTextures().shotTex, assets.getSkeletonTextures().arrowTex, assets.getSkeletonTextures().hurtTex, assets.getSkeletonTextures().deadTex, standardFont, 5560.f, 1825.f, 2, DEFAULT_ARROW_SPEED, enemyDirection::Right));
             enemies.emplace_back(std::make_unique<wolf>(assets.getWolfTextures(),standardFont, 4100.f, 2115.f));
             enemies.emplace_back(std::make_unique<wolf>(assets.getWolfTextures(), standardFont, 3000.f, 1635.f));
-            enemies.emplace_back(std::make_unique<Skeleton>(SkeletonIdle, SkeletonShot1, arrow, skeletonHurt, skeletonDead, standardFont, 7892.f, 1060.f, 1, DEFAULT_ARROW_SPEED, enemyDirection::Right));
+            enemies.emplace_back(std::make_unique<Skeleton>(assets.getSkeletonTextures().idleTex, assets.getSkeletonTextures().shotTex, assets.getSkeletonTextures().arrowTex, assets.getSkeletonTextures().hurtTex, assets.getSkeletonTextures().deadTex, standardFont, 7892.f, 1060.f, 1, DEFAULT_ARROW_SPEED, enemyDirection::Right));
             enemies.emplace_back(std::make_unique<wolf>(assets.getWolfTextures(), standardFont, 7300.f, 1346.f));
             enemies.emplace_back(std::make_unique<wolf>(assets.getWolfTextures(), standardFont, 7100.f, 100.f));
             enemies.emplace_back(std::make_unique<wolf>(assets.getWolfTextures(), standardFont, 9000.f, 100.f));
-            enemies.emplace_back(std::make_unique<Skeleton>(SkeletonIdle, SkeletonShot1, arrow, skeletonHurt, skeletonDead, standardFont, 12450.f, 1825.f, 2, DEFAULT_ARROW_SPEED * 1.5, enemyDirection::Left));
-            enemies.emplace_back(std::make_unique<Dragon>(dragonIdle, dragonWalk, dragonAttack2, dragonRise, dragonFlight, dragonSpecial, dragonLanding, dragonHurt, dragonDead, fancyFontText, standardFont, 14000.f, 100.f,singlePlayerColor));
+            enemies.emplace_back(std::make_unique<Skeleton>(assets.getSkeletonTextures().idleTex, assets.getSkeletonTextures().shotTex, assets.getSkeletonTextures().arrowTex, assets.getSkeletonTextures().hurtTex, assets.getSkeletonTextures().deadTex, standardFont, 12450.f, 1825.f, 2, DEFAULT_ARROW_SPEED * 1.5, enemyDirection::Left));
+            enemies.emplace_back(std::make_unique<Dragon>(assets.getDragonTextures().idleTex, assets.getDragonTextures().walkTex, assets.getDragonTextures().attackTex, assets.getDragonTextures().riseTex, assets.getDragonTextures().flightTex, assets.getDragonTextures().specialTex, assets.getDragonTextures().landingTex, assets.getDragonTextures().hurtTex, assets.getDragonTextures().deadTex, fancyFontText, standardFont, 14000.f, 100.f,singlePlayerColor));
            
             pendingReset = false;
 
@@ -1716,11 +1572,11 @@ int main(int argc, char** argv)
                 img2.move({ -bgSpeed * deltaTime, 0.f });
 
                 //  Reset when one sprite goes off-screen
-                if (img1.getPosition().x + assets.getBackgroundTextures().titleBackgroundTex.getSize().x < 0)
-                    img1.setPosition({ img2.getPosition().x + assets.getBackgroundTextures().titleBackgroundTex.getSize().x, 0.f });
+                if (img1.getPosition().x + backgroundTextures.titleBackgroundTex.getSize().x < 0)
+                    img1.setPosition({ img2.getPosition().x + backgroundTextures.titleBackgroundTex.getSize().x, 0.f });
 
-                if (img2.getPosition().x + assets.getBackgroundTextures().titleBackgroundTex.getSize().x < 0)
-                    img2.setPosition({ img1.getPosition().x + assets.getBackgroundTextures().titleBackgroundTex.getSize().x, 0.f });             
+                if (img2.getPosition().x + backgroundTextures.titleBackgroundTex.getSize().x < 0)
+                    img2.setPosition({ img1.getPosition().x + backgroundTextures.titleBackgroundTex.getSize().x, 0.f });
 
                 window.draw(img1);
                 window.draw(img2);
@@ -1874,7 +1730,7 @@ int main(int argc, char** argv)
                 window.setView(gameView);
 
                 // Parallax background offset 
-                int textureWidth = assets.getBackgroundTextures().singlePlayerBackgroundTex.getSize().x;
+                int textureWidth = backgroundTextures.singlePlayerBackgroundTex.getSize().x;
                 float parallaxFactor = 0.1f;
 
                 int offsetX = static_cast<int>(center.x * parallaxFactor) % textureWidth;

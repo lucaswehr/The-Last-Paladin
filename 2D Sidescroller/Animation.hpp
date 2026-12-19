@@ -25,8 +25,8 @@ class Animation
 {
 public:
 
-    Animation(sf::Texture& texture, int frameCount, int frameRows, float frameDuration, int rowToAnimate = 0, bool enableFlip = false, bool finished = false, bool isKnight = false)
-        : texture(texture), frameCount(frameCount), frameDuration(frameDuration), currentFrame(0), elapsedTime(0.f), sprite(texture), frameRows(frameRows), rowToAnimate(rowToAnimate), enableFlip(enableFlip), shouldLoop(finished), finished(false), isKnight(isKnight) {
+    Animation(sf::Texture& texture, int frameCount, int frameRows, float frameDuration, int rowToAnimate = 0, bool enableFlip = false, bool shouldLoop = false, bool isKnight = false)
+        : texture(texture), frameCount(frameCount), frameDuration(frameDuration), currentFrame(0), elapsedTime(0.f), sprite(texture), frameRows(frameRows), rowToAnimate(rowToAnimate), enableFlip(enableFlip), shouldLoop(shouldLoop), finished(false), isKnight(isKnight) {
 
         updateTexture();
     }
