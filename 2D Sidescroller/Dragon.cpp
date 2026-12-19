@@ -338,23 +338,20 @@ void Dragon::updateAttackBox()
 		attackBox.setSize({ 35.f, 100.f });
 
 		if (lastDir == enemyDirection::Right)
-			attackBox.setOrigin({ -40.f, -80.f });
+			attackBox.setOrigin({ -40.f, -30.f });
 		else
-			attackBox.setOrigin({ 80.f, -80.f });
+			attackBox.setOrigin({ 80.f, -30.f });
 
 		isMoving = true;
 
-		attackBox.setPosition(currentAnimation->getSprite().getPosition());
-
-		specialOffset.y += 10.f;
-
-		if (Special->getCurrentFrame() >= 8)
-			specialOffset.y = 0.f;
+		const sf::Vector2f spritePosition = currentAnimation->getSprite().getPosition();
+		attackBox.setPosition({ spritePosition.x, helper.getPosition().y + groundFireHitboxOffset });
 
 		if (Special->getCurrentFrame() == 12)
-			attackBox.setOrigin({ -80.f, -80.f });
-
-		attackBox.move(specialOffset);
+			attackBox.setOrigin({
+				lastDir == enemyDirection::Right ? -80.f : 120.f,
+				-30.f
+			});
 	}
 	else
 	{
@@ -510,7 +507,6 @@ void Dragon::enterAirState(AirState next)
 	case AirState::Special:
 		Special->reset();
 		switchAnimation(Special.get());
-		specialOffset = { 0.f, 0.f };
 		dragonFlapSound.stop();
 		dragonFireSpecialSound.play();
 		break;
@@ -686,7 +682,6 @@ void Dragon::finishAirAttack()
 	isLanding = false;
 	swoopAttack = false;
 	velocity = { 0.f, 0.f };
-	specialOffset = { 0.f, 0.f };
 
 	leftLure = false;
 	rightLure = false;

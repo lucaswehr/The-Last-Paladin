@@ -240,6 +240,8 @@ private:
 	bool grounded = false;   // set by gravityLogic
 
 	// Tunables
+	// Align the airborne fire box with the Knight's ground-level collision box.
+	static constexpr float groundFireHitboxOffset = 255.f;
 	static constexpr float airAttackInterval = 8.f;     // seconds of lure before a flight
 	static constexpr float ledgeCooldownTime = 5.f;     // gap between ledge take-offs
 	static constexpr float ledgeWarnDistance = 150.f;   // how far past the cliff probe counts as "near a ledge"
@@ -274,7 +276,6 @@ private:
 	//  Movement / combat state
 	// ------------------------------------------------------------------
 	sf::Vector2f velocity = { 0.f,0.f };
-	sf::Vector2f specialOffset = { 0.f,0.f };
 
 	enemyDirection lastDir = enemyDirection::Right;
 
