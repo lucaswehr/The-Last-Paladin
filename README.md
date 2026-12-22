@@ -121,6 +121,19 @@ One challenge was discovering the correct public IP address for a game server. T
 
 Another challenge was handling the fact that container provisioning is asynchronous. The lobby must wait for the game server to become available instead of assuming it can accept connections as soon as the creation request succeeds.
 
+## AI-Assisted Development
+
+AI tools were used throughout the development of The Last Paladin as a supplemental development resource. They helped accelerate development, troubleshoot difficult bugs, and explore unfamiliar technical concepts, particularly as the project expanded into online multiplayer.
+
+Some areas where AI assisted include:
+
+- **Debugging and troubleshooting:** Helped investigate networking issues, packet handling, synchronization bugs, and problems with Azure container deployment.
+- **Architecture and design:** Helped explore different approaches to multiplayer networking, including TCP versus UDP, client-server communication, and separating lobby management from dedicated game servers.
+- **Cloud deployment:** Assisted in understanding Azure Container Instances, Docker, container provisioning, managed identities, and public IP discovery.
+- **Learning and documentation:** Helped explain unfamiliar C++ concepts, review implementation approaches, and document architectural decisions.
+
+AI was used as a tool to support development rather than replace it. I was responsible for implementing the systems, evaluating suggestions, testing solutions, and making the final engineering decisions. Working through these challenges helped me better understand networking, distributed systems, cloud infrastructure, and software architecture.
+
 Download Instructions
 ----------------------
 
